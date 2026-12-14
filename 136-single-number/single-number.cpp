@@ -1,21 +1,24 @@
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
+        int n=nums.size();
         
-        unordered_map<int,int> f;
-        for(int i=0;i<nums.size();i++)
+        for(int i=0;i<n ;i++)
         {
-            f[nums[i]]++;
-
-            
-        }
-        for(int i=0;i<nums.size();i++)
-        {
-            if(f[nums[i]]==1)
+            int count=0;
+            for(int j=0;j<n;j++)
             {
-                return nums[i];
+                if(nums[i]==nums[j])
+                {
+                    count++;
+                }
+               
             }
+             if(count==1)
+                {
+                    return nums[i];
+                }
         }
-        return {};
+        return -1;
     }
 };
