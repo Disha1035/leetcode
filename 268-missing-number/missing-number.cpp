@@ -3,18 +3,12 @@ public:
     int missingNumber(vector<int>& nums) {
         int n = nums.size();
 
-        vector<int>hash(n+1,0);
-        for(int i=0; i<nums.size();i++)
+        int sum=n*(n+1)/2;
+        int s2=0;
+        for(int i=0;i<n;i++)
         {
-            hash[nums[i]]=1;
+            s2=s2+nums[i];
         }
-        for(int i=0;i<=nums.size();i++)
-        {
-            if(hash[i]==0)
-            {
-                return i;
-            }
-        }
-        return -1;
+        return (sum-s2);
     }
 };
