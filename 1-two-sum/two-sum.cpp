@@ -2,22 +2,18 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-
-       for(int i=0;i<nums.size();i++)
-       {
-            
-            for(int j=0;j<nums.size();j++)
+        int n=nums.size();
+        map<int,int> mp;
+        for(int i=0;i<n;i++)
+        {
+            int a=nums[i];
+            int match=target-a;
+            if(mp.find(match)!=mp.end())
             {
-                if(i==j)
-                {
-                    continue;
-                }
-                if(nums[i]+nums[j]==target)
-                {
-                    return {i,j};
-                }
+                return {mp[match],i};
             }
-       }
-       return {};
+            mp[a]=i;
+        }
+        return {};
     }
 };
