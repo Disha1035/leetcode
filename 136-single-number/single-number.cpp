@@ -2,22 +2,17 @@ class Solution {
 public:
     int singleNumber(vector<int>& nums) {
         int n=nums.size();
-        
-        for(int i=0;i<n ;i++)
+        unordered_map<int,int> mp;
+        for(int i=0;i<n;i++)
         {
-            int count=0;
-            for(int j=0;j<n;j++)
+            mp[nums[i]]++;
+        }
+        for(auto it: mp)
+        {
+            if(it.second==1)
             {
-                if(nums[i]==nums[j])
-                {
-                    count++;
-                }
-               
+                return it.first;
             }
-             if(count==1)
-                {
-                    return nums[i];
-                }
         }
         return -1;
     }
